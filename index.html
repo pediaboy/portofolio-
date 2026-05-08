@@ -1,0 +1,383 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THIRAFI THARIQ AL IDRIS Portfolio | Metaverse Digital Creator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <style>
+        :root {
+            --bg-dark: #070314;
+            --purple-neon: #a020f0;
+            --cyan-neon: #00f2ff;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Loading Screen */
+        #loader {
+            position: fixed; inset: 0; z-index: 9999;
+            background: var(--bg-dark);
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .loader-ring {
+            width: 80px; height: 80px; border-radius: 50%;
+            border: 3px solid transparent; border-top-color: var(--cyan-neon); border-bottom-color: var(--purple-neon);
+            animation: spin 1.5s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* Background Effects */
+        .stars {
+            position: fixed; inset: 0; z-index: -3;
+            background-image: 
+                radial-gradient(2px 2px at 40px 60px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 120px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 150px 30px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 200px 180px, #fff, rgba(0,0,0,0));
+            background-repeat: repeat; background-size: 250px 250px;
+            animation: twinkle 5s infinite; opacity: 0.3;
+        }
+        @keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 0.6; } }
+
+        .orb-top {
+            position: fixed; top: -20%; right: -10%; width: 60vw; height: 60vw;
+            background: radial-gradient(circle, rgba(160,32,240,0.15) 0%, transparent 60%);
+            border-radius: 50%; z-index: -2; filter: blur(50px);
+            animation: floatOrb 10s ease-in-out infinite pointer-events: none;
+        }
+        .orb-bottom {
+            position: fixed; bottom: -20%; left: -10%; width: 50vw; height: 50vw;
+            background: radial-gradient(circle, rgba(0,242,255,0.1) 0%, transparent 60%);
+            border-radius: 50%; z-index: -2; filter: blur(50px);
+            animation: floatOrb 12s ease-in-out infinite reverse; pointer-events: none;
+        }
+        @keyframes floatOrb { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+
+        /* Glassmorphism & Neon */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .neon-border-cyan { border: 1px solid var(--cyan-neon); box-shadow: 0 0 15px rgba(0,242,255,0.3); }
+        .neon-border-purple { border: 1px solid var(--purple-neon); box-shadow: 0 0 15px rgba(160,32,240,0.3); }
+        .text-glow { text-shadow: 0 0 20px rgba(0,242,255,0.6); }
+
+        /* Scroll Animations */
+        .reveal-up { opacity: 0; transform: translateY(50px); transition: all 1s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-up.active { opacity: 1; transform: translateY(0); }
+
+        /* Custom Accents */
+        .floating-element { animation: hoverElem 4s ease-in-out infinite; }
+        @keyframes hoverElem { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-15px); } }
+
+        .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out; }
+        .faq-item.active .faq-answer { max-height: 200px; }
+        .faq-item.active .faq-icon { transform: rotate(45deg); color: var(--cyan-neon); }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="mt-6 text-xl md:text-2xl font-bold tracking-[0.3em] text-[#00f2ff] text-glow text-center px-4">THIRAFI THARIQ AL IDRIS PORTFOLIO</div>
+    </div>
+
+    <!-- Background Elements -->
+    <div class="stars"></div>
+    <div class="orb-top"></div>
+    <div class="orb-bottom"></div>
+
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-4 px-6 md:px-12">
+        <div class="max-w-7xl mx-auto flex justify-between items-center glass-panel rounded-full px-6 py-3">
+            <div class="font-bold text-sm md:text-xl tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-[#00f2ff] to-[#a020f0] truncate max-w-[150px] md:max-w-none">THIRAFI THARIQ AL IDRIS.</div>
+            <div class="hidden md:flex gap-8 text-sm uppercase tracking-widest font-medium">
+                <a href="#home" class="hover:text-[#00f2ff] transition">Home</a>
+                <a href="#about" class="hover:text-[#00f2ff] transition">About</a>
+                <a href="#portfolio" class="hover:text-[#00f2ff] transition">Portfolio</a>
+                <a href="#faq" class="hover:text-[#00f2ff] transition">FAQ</a>
+            </div>
+            <a href="https://wa.me/6282172222494" class="px-4 md:px-6 py-2 rounded-full bg-gradient-to-r from-[#a020f0] to-[#00f2ff] text-white text-[10px] md:text-xs font-bold uppercase tracking-wider hover:opacity-80 transition cursor-pointer whitespace-nowrap">Contact Me</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 relative">
+        <div class="max-w-5xl mx-auto text-center z-10 hero-content">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-[#00f2ff]/30 bg-[#00f2ff]/10 text-[#00f2ff] text-xs font-bold tracking-widest uppercase mb-6 backdrop-blur-sm">Creative Developer</div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-black mb-6 leading-tight tracking-tighter">
+                Explore the future of <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ff] via-[#a020f0] to-[#ff007a] text-glow">Digital Creation</span>
+            </h1>
+            <p class="text-gray-400 text-base md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed font-light">
+                Merancang dan membangun solusi digital modern. Dari layanan VPN premium hingga pengembangan website bisnis kelas atas.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#portfolio" class="px-8 py-4 rounded-full bg-gradient-to-r from-[#a020f0] to-[#4b0082] text-white font-bold uppercase tracking-widest text-xs hover:shadow-[0_0_20px_rgba(160,32,240,0.5)] transition cursor-pointer">Lihat Karya Saya</a>
+                <a href="#about" class="px-8 py-4 rounded-full glass-panel text-white font-bold uppercase tracking-widest text-xs hover:border-[#00f2ff] transition cursor-pointer">Jelajahi Profil</a>
+            </div>
+        </div>
+        
+        <!-- Abstract 3D Element Placeholder -->
+        <div class="absolute right-[10%] top-[30%] w-32 h-32 rounded-full bg-gradient-to-tr from-[#00f2ff] to-transparent opacity-40 blur-md floating-element hidden lg:block"></div>
+        <div class="absolute left-[15%] bottom-[20%] w-24 h-24 rounded-lg bg-gradient-to-tr from-[#a020f0] to-transparent opacity-40 blur-md floating-element hidden lg:block" style="animation-delay: -2s;"></div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-10 px-6 border-y border-white/5 bg-[#070314]/50 backdrop-blur-sm">
+        <div class="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="reveal-up">
+                <div class="text-4xl md:text-5xl font-black text-[#00f2ff] mb-2 drop-shadow-[0_0_10px_rgba(0,242,255,0.5)]">100+</div>
+                <div class="text-xs text-gray-400 uppercase tracking-widest">Klien Puas</div>
+            </div>
+            <div class="reveal-up" style="transition-delay: 0.1s;">
+                <div class="text-4xl md:text-5xl font-black text-[#a020f0] mb-2 drop-shadow-[0_0_10px_rgba(160,32,240,0.5)]">50+</div>
+                <div class="text-xs text-gray-400 uppercase tracking-widest">Proyek Web</div>
+            </div>
+            <div class="reveal-up" style="transition-delay: 0.2s;">
+                <div class="text-4xl md:text-5xl font-black text-white mb-2">99%</div>
+                <div class="text-xs text-gray-400 uppercase tracking-widest">Uptime Server</div>
+            </div>
+            <div class="reveal-up" style="transition-delay: 0.3s;">
+                <div class="text-4xl md:text-5xl font-black text-[#ff007a] mb-2">24/7</div>
+                <div class="text-xs text-gray-400 uppercase tracking-widest">Dukungan</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission (About) -->
+    <section id="about" class="py-24 px-6 relative">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-[#a020f0] text-xs font-bold tracking-[0.3em] uppercase block mb-3">Tentang Saya</span>
+                <h2 class="text-4xl md:text-5xl font-black">Visions & <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#00f2ff] to-[#a020f0]">Mission</span></h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-10">
+                <div class="glass-panel p-10 rounded-[2rem] reveal-up group hover:border-[#00f2ff]/50 transition duration-500">
+                    <div class="w-14 h-14 bg-[#00f2ff]/10 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00f2ff" stroke-width="2"><path d="M2 12h4l2-9 5 18 3-9h6"></path></svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Visi Kami</h3>
+                    <p class="text-gray-400 leading-relaxed font-light text-sm">Menjadi penyedia solusi digital terdepan di Indonesia yang menjembatani teknologi masa depan dengan kebutuhan bisnis masa kini. Kami percaya bahwa setiap entitas berhak mendapatkan kehadiran online yang luar biasa dan aman di era Web 3.0.</p>
+                </div>
+
+                <div class="glass-panel p-10 rounded-[2rem] reveal-up group hover:border-[#a020f0]/50 transition duration-500" style="transition-delay: 0.2s;">
+                    <div class="w-14 h-14 bg-[#a020f0]/10 rounded-2xl flex items-center justify-center mb-6">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#a020f0" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+                    </div>
+                    <h3 class="text-3xl font-bold mb-4">Misi Kami</h3>
+                    <p class="text-gray-400 leading-relaxed font-light text-sm">Memberikan layanan pembuatan website dengan desain UI/UX kelas dunia, serta menyediakan akses internet tanpa batas dan aman melalui layanan VPN Premium. Komitmen penuh pada kualitas, harga terjangkau, dan pelayanan instan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio / My Ecosystem -->
+    <section id="portfolio" class="py-24 px-6 relative bg-[#0a0518]/50">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-[#00f2ff] text-xs font-bold tracking-[0.3em] uppercase block mb-3">Ekosistem Bisnis</span>
+                <h2 class="text-4xl md:text-5xl font-black">Platform <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#a020f0] to-[#ff007a]">Andalan Saya</span></h2>
+                <p class="text-gray-400 mt-4 max-w-xl mx-auto text-sm">Dua platform utama yang siap membantu akselerasi dunia digital Anda.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Project 1: Pediaboy VPN -->
+                <a href="https://pediaboy.my.id" target="_blank" class="block reveal-up group">
+                    <div class="glass-panel rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(0,242,255,0.15)] hover:border-[#00f2ff]/40">
+                        <div class="h-64 bg-gradient-to-br from-[#001a33] to-[#004d66] relative flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center opacity-20 mix-blend-overlay group-hover:scale-110 transition duration-700"></div>
+                            <div class="text-center relative z-10">
+                                <h3 class="text-4xl font-black text-white drop-shadow-lg tracking-tighter">PEDIABOY</h3>
+                                <p class="text-[#00f2ff] font-bold tracking-widest uppercase text-xs mt-2">VPN & Digital Store</p>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="text-2xl font-bold text-white group-hover:text-[#00f2ff] transition">pediaboy.my.id</h4>
+                                    <p class="text-gray-400 text-sm mt-2">Layanan VPN Premium & Kebutuhan Digital</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-[#00f2ff] group-hover:text-black transition">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 mt-6">
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] uppercase">Surfshark</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] uppercase">NordVPN</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] uppercase">ExpressVPN</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 2: Pediawebstore -->
+                <a href="https://pediawebstore.biz.id" target="_blank" class="block reveal-up group" style="transition-delay: 0.2s;">
+                    <div class="glass-panel rounded-[2rem] overflow-hidden transition-all duration-500 hover:-translate-y-2 hover:shadow-[0_20px_40px_rgba(160,32,240,0.15)] hover:border-[#a020f0]/40">
+                        <div class="h-64 bg-gradient-to-br from-[#1a0533] to-[#330066] relative flex items-center justify-center overflow-hidden">
+                            <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1000')] bg-cover bg-center opacity-20 mix-blend-overlay group-hover:scale-110 transition duration-700"></div>
+                            <div class="text-center relative z-10">
+                                <h3 class="text-4xl font-black text-white drop-shadow-lg tracking-tighter">PEDIAWEB</h3>
+                                <p class="text-[#a020f0] font-bold tracking-widest uppercase text-xs mt-2">Web Development</p>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <div class="flex justify-between items-start mb-4">
+                                <div>
+                                    <h4 class="text-2xl font-bold text-white group-hover:text-[#a020f0] transition">pediawebstore.biz.id</h4>
+                                    <p class="text-gray-400 text-sm mt-2">Jasa Pembuatan Website Profesional</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-[#a020f0] group-hover:text-white transition">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+                                </div>
+                            </div>
+                            <div class="flex gap-2 mt-6">
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] uppercase">Landing Page</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] uppercase">Company Profile</span>
+                                <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-lg text-[10px] uppercase">E-Commerce</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section (Cyfonii Reference Style) -->
+    <section id="faq" class="py-24 px-6 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal-up">
+                <span class="text-[#ff007a] text-xs font-bold tracking-[0.3em] uppercase block mb-3">FAQs</span>
+                <h2 class="text-4xl md:text-5xl font-black">Frequently <br>Asked <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#a020f0] to-[#00f2ff]">Questions</span></h2>
+            </div>
+
+            <div class="space-y-4">
+                <div class="faq-item glass-panel rounded-2xl reveal-up cursor-pointer overflow-hidden border border-white/5 hover:border-[#a020f0]/30 transition" onclick="this.classList.toggle('active')">
+                    <div class="p-6 flex justify-between items-center">
+                        <h4 class="font-bold text-sm md:text-base">01. Bagaimana cara memesan layanan VPN?</h4>
+                        <span class="faq-icon text-2xl text-gray-500 transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 pb-0 text-gray-400 text-sm font-light">
+                        <p class="pb-6">Anda dapat mengunjungi <a href="https://pediaboy.my.id" class="text-[#00f2ff] hover:underline">pediaboy.my.id</a>, pilih paket yang diinginkan, isi form, dan lakukan pembayaran via QRIS. Akses akan langsung dikirim ke WhatsApp Anda.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel rounded-2xl reveal-up cursor-pointer overflow-hidden border border-white/5 hover:border-[#a020f0]/30 transition" onclick="this.classList.toggle('active')">
+                    <div class="p-6 flex justify-between items-center">
+                        <h4 class="font-bold text-sm md:text-base">02. Berapa lama proses pembuatan website?</h4>
+                        <span class="faq-icon text-2xl text-gray-500 transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 pb-0 text-gray-400 text-sm font-light">
+                        <p class="pb-6">Melalui <a href="https://pediawebstore.biz.id" class="text-[#a020f0] hover:underline">Pediawebstore</a>, proses pembuatan bervariasi antara 3 hingga 14 hari kerja tergantung pada tingkat kerumitan dan fitur yang Anda inginkan (Landing page vs E-commerce).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel rounded-2xl reveal-up cursor-pointer overflow-hidden border border-white/5 hover:border-[#a020f0]/30 transition" onclick="this.classList.toggle('active')">
+                    <div class="p-6 flex justify-between items-center">
+                        <h4 class="font-bold text-sm md:text-base">03. Apakah ada garansi untuk akun VPN?</h4>
+                        <span class="faq-icon text-2xl text-gray-500 transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 pb-0 text-gray-400 text-sm font-light">
+                        <p class="pb-6">Tentu saja. Kami memberikan garansi 100% penuh sesuai dengan durasi paket yang Anda beli (Misal: 1 Bulan, 3 Bulan), selama tidak ada pelanggaran syarat dan ketentuan (seperti mengubah password).</p>
+                    </div>
+                </div>
+
+                <div class="faq-item glass-panel rounded-2xl reveal-up cursor-pointer overflow-hidden border border-white/5 hover:border-[#a020f0]/30 transition" onclick="this.classList.toggle('active')">
+                    <div class="p-6 flex justify-between items-center">
+                        <h4 class="font-bold text-sm md:text-base">04. Dapatkah saya meminta desain custom untuk web?</h4>
+                        <span class="faq-icon text-2xl text-gray-500 transition-transform duration-300">+</span>
+                    </div>
+                    <div class="faq-answer px-6 pb-0 text-gray-400 text-sm font-light">
+                        <p class="pb-6">Sangat bisa. Kami menyediakan layanan custom UI/UX design. Anda bisa memberikan referensi website yang disukai, dan kami akan membangunnya sesuai dengan visi brand Anda.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Newsletter -->
+    <footer class="border-t border-white/10 bg-[#04010a] pt-20 pb-10">
+        <div class="max-w-4xl mx-auto px-6 text-center reveal-up">
+            <h2 class="text-3xl font-black mb-2 tracking-wide">Get In Touch</h2>
+            <p class="text-gray-500 text-sm mb-8 font-light">Siap untuk mendiskusikan proyek digital Anda selanjutnya?</p>
+            
+            <div class="flex max-w-md mx-auto mb-16">
+                <input type="email" placeholder="Your email address" class="w-full bg-white/5 border border-white/10 rounded-l-xl px-6 py-4 outline-none focus:border-[#a020f0] transition text-sm text-white">
+                <button class="bg-gradient-to-r from-[#a020f0] to-[#00f2ff] px-6 rounded-r-xl font-bold text-sm uppercase tracking-wider hover:opacity-90 transition">Connect</button>
+            </div>
+
+            <div class="flex justify-center gap-6 mb-10">
+                <a href="https://pediaboy.my.id" target="_blank" class="text-gray-400 hover:text-[#00f2ff] transition text-sm uppercase tracking-widest font-bold">Pediaboy</a>
+                <a href="https://pediawebstore.biz.id" target="_blank" class="text-gray-400 hover:text-[#a020f0] transition text-sm uppercase tracking-widest font-bold">Pediaweb</a>
+                <a href="https://wa.me/6282172222494" target="_blank" class="text-gray-400 hover:text-[#ff007a] transition text-sm uppercase tracking-widest font-bold">WhatsApp</a>
+            </div>
+
+            <p class="text-gray-600 text-[10px] uppercase tracking-[0.3em]">Copyright © 2026 THIRAFI THARIQ AL IDRIS. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // GSAP Animations & Setup
+        document.addEventListener("DOMContentLoaded", () => {
+            gsap.registerPlugin(ScrollTrigger);
+
+            // Loader Animation
+            gsap.to("#loader", {
+                yPercent: -100,
+                duration: 1,
+                ease: "power4.inOut",
+                delay: 1.5,
+                onComplete: () => {
+                    // Hero Elements Entrance
+                    gsap.from(".hero-content h1", { y: 50, opacity: 0, duration: 1, ease: "back.out(1.5)" });
+                    gsap.from(".hero-content p", { y: 30, opacity: 0, duration: 1, delay: 0.2, ease: "power3.out" });
+                    gsap.from(".hero-content div", { y: 30, opacity: 0, duration: 1, stagger: 0.1, delay: 0.4, ease: "power3.out" });
+                    gsap.from("#navbar", { y: -50, opacity: 0, duration: 1, delay: 0.5, ease: "power3.out" });
+                }
+            });
+
+            // Navbar Scroll Effect
+            window.addEventListener('scroll', () => {
+                const nav = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    nav.classList.add('bg-[#070314]/80', 'backdrop-blur-md', 'shadow-lg');
+                } else {
+                    nav.classList.remove('bg-[#070314]/80', 'backdrop-blur-md', 'shadow-lg');
+                }
+            });
+
+            // Scroll Animations (Intersection Observer)
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Animasi hanya berjalan 1x
+                    }
+                });
+            }, { threshold: 0.15 });
+
+            document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
+
+
